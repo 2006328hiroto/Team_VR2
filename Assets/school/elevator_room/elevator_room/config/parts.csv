@@ -1,0 +1,44 @@
+﻿name,nameJp,type,category,array,index,pos_x,pos_y,pos_z,rot_x,rot_y,rot_z,size_x,size_y,size_z,border,hole_w,hole_h,holeOffset_x,holeOffset_y,material,source,sourceDetail,tolerance,basis,obj
+floor,床(下地),box,structure,,,0,-0.025,0,0,0,0,1.46,0.05,1.41,0.0,0,0,0,0,floor_base,推定,JIS規格,寸法±0.10m,かご内法 1400×1350 (定員11名/750kg 表示 + JIS P-11),obj/structure/floor.obj
+ceiling,天井,box,structure,,,0,2.315,0,0,0,0,1.4,0.03,1.35,0.0,0,0,0,0,ceiling,推定,JIS規格,高さ±0.10m,天井高2300(JIS/メーカー標準)。奥壁写真の透視補正でも約2.30mと整合,obj/structure/ceiling.obj
+wall_L_01,左側壁パネル1(ドア側から),box,structure,,,-0.715,1.24,0.515,0,0,0,0.03,2.12,0.317,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真1/2のパネル目地位置を比率計測(左右で一致),obj/structure/wall_L_01.obj
+wall_L_02,左側壁パネル2(ドア側から),box,structure,,,-0.715,1.24,0.06,0,0,0,0.03,2.12,0.587,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真1/2のパネル目地位置を比率計測(左右で一致),obj/structure/wall_L_02.obj
+wall_L_03,左側壁パネル3(ドア側から),box,structure,,,-0.715,1.24,-0.455,0,0,0,0.03,2.12,0.437,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真1/2のパネル目地位置を比率計測(左右で一致),obj/structure/wall_L_03.obj
+kick_L,左側壁 幅木(ステンレス),box,structure,,,-0.715,0.09,0,0,0,0,0.03,0.18,1.35,0.0,0,0,0,0,stainless_hairline,実測,写真比率,高さ±0.05m,奥壁写真の透視補正で高さ約0.18〜0.23m,obj/structure/kick_L.obj
+wall_R_01,右側壁パネル1(ドア側から),box,structure,,,0.715,1.24,0.515,0,0,0,0.03,2.12,0.317,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真1/2のパネル目地位置を比率計測(左右で一致),obj/structure/wall_R_01.obj
+wall_R_02,右側壁パネル2(ドア側から),box,structure,,,0.715,1.24,0.06,0,0,0,0.03,2.12,0.587,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真1/2のパネル目地位置を比率計測(左右で一致),obj/structure/wall_R_02.obj
+wall_R_03,右側壁パネル3(ドア側から),box,structure,,,0.715,1.24,-0.455,0,0,0,0.03,2.12,0.437,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真1/2のパネル目地位置を比率計測(左右で一致),obj/structure/wall_R_03.obj
+kick_R,右側壁 幅木(ステンレス),box,structure,,,0.715,0.09,0,0,0,0,0.03,0.18,1.35,0.0,0,0,0,0,stainless_hairline,実測,写真比率,高さ±0.05m,奥壁写真の透視補正で高さ約0.18〜0.23m,obj/structure/kick_R.obj
+kick_B,奥壁 幅木(ステンレス),box,structure,,,0,0.09,-0.69,0,0,0,1.4,0.18,0.03,0.0,0,0,0,0,stainless_hairline,実測,写真比率,高さ±0.05m,写真5,obj/structure/kick_B.obj
+wall_F_left,前壁(ドア左袖),box,structure,,,-0.655,1.15,0.69,0,0,0,0.09,2.3,0.03,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真3: 出入口幅800を基準に比率計測,obj/structure/wall_F_left.obj
+wall_F_transom,前壁(ドア上 幕板),box,structure,,,-0.2,2.155,0.69,0,0,0,0.82,0.29,0.03,0.0,0,0,0,0,wall_cream,実測,写真比率,高さ±0.05m,写真3: 幕板高さ≒0.30m,obj/structure/wall_F_transom.obj
+wall_F_right,前壁(ドア右袖),box,structure,,,0.455,1.15,0.69,0,0,0,0.49,2.3,0.03,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真3,obj/structure/wall_F_right.obj
+door_frame,出入口枠(ステンレス三方枠),frame,door,,,-0.2,1.015,0.7,0,0,0,0.86,2.03,0.06,0.03,0,0,0,0,stainless_hairline,実測,写真比率,位置±0.03m,写真3,obj/door/door_frame.obj
+door_sill,敷居(シル),box,door,,,-0.2,0.004,0.725,0,0,0,0.86,0.008,0.1,0.0,0,0,0,0,aluminum,推定,目視推定,寸法±0.03m,写真3足元,obj/door/door_sill.obj
+panel_column,操作盤コラム(紺・前壁右),box,fixtures,,,0.35,1.15,0.6675,0,0,0,0.2,2.3,0.015,0.0,0,0,0,0,panel_navy,実測,写真比率,幅±0.03m,写真3: ドア右の床〜天井の紺色パネル,obj/fixtures/panel_column.obj
+floor_indicator,階数表示,box,fixtures,,,0.35,1.9,0.6575,0,0,0,0.05,0.08,0.005,0.0,0,0,0,0,indicator_red,推定,目視推定,位置±0.05m,写真3,obj/fixtures/floor_indicator.obj
+cop_L,車いす用操作盤(左側壁),box,fixtures,,,-0.6925,1.05,0.0,0,0,0,0.015,0.17,0.46,0.0,0,0,0,0,panel_dark,実測,写真比率,位置±0.05m,写真1/2: 中央パネル内、手すり上方,obj/fixtures/cop_L.obj
+handrail_L,手すり(左側壁),cylinder,fixtures,,,-0.64,0.8,0.0,90,0,0,0.032,0.9,0.032,0.0,0,0,0,0,stainless_polish,実測,写真比率,高さ±0.05m,写真1/2: 長さ≒0.9m。高さはJIS 0.75〜0.85の中央,obj/fixtures/handrail_L.obj
+cop_R,車いす用操作盤(右側壁),box,fixtures,,,0.6925,1.05,0.0,0,0,0,0.015,0.17,0.46,0.0,0,0,0,0,panel_dark,実測,写真比率,位置±0.05m,写真1/2: 中央パネル内、手すり上方,obj/fixtures/cop_R.obj
+handrail_R,手すり(右側壁),cylinder,fixtures,,,0.64,0.8,0.0,90,0,0,0.032,0.9,0.032,0.0,0,0,0,0,stainless_polish,実測,写真比率,高さ±0.05m,写真1/2: 長さ≒0.9m。高さはJIS 0.75〜0.85の中央,obj/fixtures/handrail_R.obj
+mirror_frame,鏡 枠,frame,fixtures,,,0,1.17,-0.665,0,0,0,0.52,1.05,0.02,0.025,0,0,0,0,stainless_hairline,実測,写真比率,位置±0.05m,写真5: 壁幅比で 幅≒0.52、透視補正で 下端≒0.65 / 上端≒1.70m,obj/fixtures/mirror_frame.obj
+mirror,鏡,box,fixtures,,,0,1.17,-0.671,0,0,0,0.475,1.005,0.006,0.0,0,0,0,0,mirror,実測,写真比率,位置±0.05m,写真5,obj/fixtures/mirror.obj
+ceiling_vent,換気口,box,fixtures,,,-0.05,2.295,0.58,0,0,0,0.45,0.01,0.06,0.0,0,0,0,0,vent_dark,推定,目視推定,位置±0.10m,写真4: ドア側の細長いスリット,obj/fixtures/ceiling_vent.obj
+ceiling_speaker,スピーカー/防犯カメラ,cylinder,fixtures,,,0.3,2.295,0.6,0,0,0,0.05,0.01,0.05,0.0,0,0,0,0,panel_dark,推定,目視推定,位置±0.10m,写真4,obj/fixtures/ceiling_speaker.obj
+floor_mat,フロアマット,box,finishes,,,0,0.006,-0.02,0,0,0,1.3,0.012,1.22,0.0,0,0,0,0,carpet_red,推定,目視推定,寸法±0.10m,写真/動画: 赤黒柄の敷きマット(柄は単色で代用),obj/finishes/floor_mat.obj
+wall_B_01,奥壁パネル 1,box,structure,wall_B,1,-0.35,1.24,-0.69,0,0,0,0.697,2.12,0.03,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真5: 目地は奥壁中央,obj/structure/wall_B_01.obj
+wall_B_02,奥壁パネル 2,box,structure,wall_B,2,0.35,1.24,-0.69,0,0,0,0.697,2.12,0.03,0.0,0,0,0,0,wall_cream,実測,写真比率,幅±0.05m,写真5: 目地は奥壁中央,obj/structure/wall_B_02.obj
+corner_trim_01,奥コーナー見切り 1,box,structure,corner_trim,1,-0.685,1.24,-0.66,0,0,0,0.03,2.12,0.03,0.0,0,0,0,0,wall_cream_trim,推定,目視推定,寸法±0.02m,写真1/2の奥コーナー縦見切り材,obj/structure/corner_trim_01.obj
+corner_trim_02,奥コーナー見切り 2,box,structure,corner_trim,2,0.685,1.24,-0.66,0,0,0,0.03,2.12,0.03,0.0,0,0,0,0,wall_cream_trim,推定,目視推定,寸法±0.02m,写真1/2の奥コーナー縦見切り材,obj/structure/corner_trim_02.obj
+door_leaf_01,かごドア(扉1枚) 1,panelWithHole,door,door_leaf,1,-0.4,1.0,0.75,0,0,0,0.396,2.0,0.03,0.0,0.2,0.65,0,0.32499999999999996,door_cream,実測,写真比率,位置±0.02m(開閉はX方向),写真3: 2枚戸両引き。窓位置は比率計測,obj/door/door_leaf_01.obj
+door_leaf_02,かごドア(扉1枚) 2,panelWithHole,door,door_leaf,2,0.0,1.0,0.75,0,0,0,0.396,2.0,0.03,0.0,0.2,0.65,0,0.32499999999999996,door_cream,実測,写真比率,位置±0.02m(開閉はX方向),写真3: 2枚戸両引き。窓位置は比率計測,obj/door/door_leaf_02.obj
+door_glass_01,ドア窓ガラス(網入り) 1,box,door,door_glass,1,-0.4,1.325,0.75,0,0,0,0.2,0.65,0.006,0.0,0,0,0,0,wire_glass,実測,写真比率,寸法±0.03m,写真3: 窓 約0.20×0.65、下端≒1.0m,obj/door/door_glass_01.obj
+door_glass_02,ドア窓ガラス(網入り) 2,box,door,door_glass,2,0.0,1.325,0.75,0,0,0,0.2,0.65,0.006,0.0,0,0,0,0,wire_glass,実測,写真比率,寸法±0.03m,写真3: 窓 約0.20×0.65、下端≒1.0m,obj/door/door_glass_02.obj
+door_window_frame_01,ドア窓枠 1,frame,door,door_window_frame,1,-0.4,1.325,0.747,0,0,0,0.22,0.67,0.04,0.012,0,0,0,0,dark_trim,推定,目視推定,寸法±0.02m,写真3: 窓まわりの黒い押縁,obj/door/door_window_frame_01.obj
+door_window_frame_02,ドア窓枠 2,frame,door,door_window_frame,2,0.0,1.325,0.747,0,0,0,0.22,0.67,0.04,0.012,0,0,0,0,dark_trim,推定,目視推定,寸法±0.02m,写真3: 窓まわりの黒い押縁,obj/door/door_window_frame_02.obj
+handrail_bracket_L_01,手すり受け金物(左) 1,box,fixtures,handrail_bracket_L,1,-0.67,0.8,-0.42,0,0,0,0.06,0.03,0.02,0.0,0,0,0,0,stainless_polish,推定,目視推定,位置±0.03m,写真1/2,obj/fixtures/handrail_bracket_L_01.obj
+handrail_bracket_L_02,手すり受け金物(左) 2,box,fixtures,handrail_bracket_L,2,-0.67,0.8,0.42,0,0,0,0.06,0.03,0.02,0.0,0,0,0,0,stainless_polish,推定,目視推定,位置±0.03m,写真1/2,obj/fixtures/handrail_bracket_L_02.obj
+handrail_bracket_R_01,手すり受け金物(右) 1,box,fixtures,handrail_bracket_R,1,0.67,0.8,-0.42,0,0,0,0.06,0.03,0.02,0.0,0,0,0,0,stainless_polish,推定,目視推定,位置±0.03m,写真1/2,obj/fixtures/handrail_bracket_R_01.obj
+handrail_bracket_R_02,手すり受け金物(右) 2,box,fixtures,handrail_bracket_R,2,0.67,0.8,0.42,0,0,0,0.06,0.03,0.02,0.0,0,0,0,0,stainless_polish,推定,目視推定,位置±0.03m,写真1/2,obj/fixtures/handrail_bracket_R_02.obj
+ceiling_light_01,天井照明 1,box,fixtures,ceiling_light,1,0,2.2875,-0.2,0,0,0,0.7,0.025,0.22,0.0,0,0,0,0,light_emissive,推定,目視推定,位置±0.10m,写真4/動画: 2灯、長手は間口方向,obj/fixtures/ceiling_light_01.obj
+ceiling_light_02,天井照明 2,box,fixtures,ceiling_light,2,0,2.2875,0.2,0,0,0,0.7,0.025,0.22,0.0,0,0,0,0,light_emissive,推定,目視推定,位置±0.10m,写真4/動画: 2灯、長手は間口方向,obj/fixtures/ceiling_light_02.obj

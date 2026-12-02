@@ -1,0 +1,1530 @@
+{
+  "meta": {
+    "name": "elevator_car",
+    "nameJp": "エレベーター内部(東芝 11名/750kg)",
+    "unit": "m",
+    "up": "Y",
+    "coordinate": "Unity座標(左手系)。原点=かご中央の床面。+Z=ドア側、-Z=鏡のある奥壁、+X=ドアに向かって右",
+    "detailLevel": "中",
+    "version": 1,
+    "note": "arrays は count/step で一括生成し、overrides[index(1始まり)] で個別に上書き。空配列/空文字は上書きなし"
+  },
+  "room": {
+    "width": 1.4,
+    "depth": 1.35,
+    "height": 2.3,
+    "source": "推定",
+    "sourceDetail": "JIS規格",
+    "basis": "スキャン無し。かご内の銘板『定員11名・積載750kg』→JIS A4301 P-11(間口1400×奥行1350)。天井高は写真の透視補正で約2.30m"
+  },
+  "materials": [
+    {
+      "name": "wall_cream",
+      "nameJp": "壁(クリーム)",
+      "color": "#DCD7C8",
+      "metallic": 0.0,
+      "smoothness": 0.35,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "wall_cream_trim",
+      "nameJp": "見切り(クリーム)",
+      "color": "#D2CCBA",
+      "metallic": 0.0,
+      "smoothness": 0.35,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "ceiling",
+      "nameJp": "天井(グレー)",
+      "color": "#9C9A92",
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "floor_base",
+      "nameJp": "床下地(黒)",
+      "color": "#1E1E1E",
+      "metallic": 0.0,
+      "smoothness": 0.1,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "carpet_red",
+      "nameJp": "マット(赤)",
+      "color": "#8A1C21",
+      "metallic": 0.0,
+      "smoothness": 0.0,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "door_cream",
+      "nameJp": "ドア(クリーム塗装)",
+      "color": "#CFC8B0",
+      "metallic": 0.1,
+      "smoothness": 0.4,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "stainless_hairline",
+      "nameJp": "ステンレスHL",
+      "color": "#A6A49C",
+      "metallic": 0.9,
+      "smoothness": 0.55,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "stainless_polish",
+      "nameJp": "ステンレス鏡面",
+      "color": "#C4C2BA",
+      "metallic": 1.0,
+      "smoothness": 0.85,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "aluminum",
+      "nameJp": "アルミ",
+      "color": "#9C9C96",
+      "metallic": 0.8,
+      "smoothness": 0.4,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "panel_navy",
+      "nameJp": "操作盤コラム(紺)",
+      "color": "#2A3346",
+      "metallic": 0.2,
+      "smoothness": 0.5,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "panel_dark",
+      "nameJp": "操作盤(黒)",
+      "color": "#2E2F33",
+      "metallic": 0.2,
+      "smoothness": 0.5,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "indicator_red",
+      "nameJp": "階数表示(赤)",
+      "color": "#D0202A",
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "emission": 1.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "dark_trim",
+      "nameJp": "窓枠(黒)",
+      "color": "#3A3A3A",
+      "metallic": 0.0,
+      "smoothness": 0.3,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "wire_glass",
+      "nameJp": "網入りガラス",
+      "color": "#C8D8DC",
+      "metallic": 0.0,
+      "smoothness": 0.9,
+      "emission": 0.0,
+      "alpha": 0.35
+    },
+    {
+      "name": "mirror",
+      "nameJp": "鏡",
+      "color": "#D4D8DA",
+      "metallic": 1.0,
+      "smoothness": 0.98,
+      "emission": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "name": "light_emissive",
+      "nameJp": "照明(発光)",
+      "color": "#F4F7FF",
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "emission": 1.5,
+      "alpha": 1.0
+    },
+    {
+      "name": "vent_dark",
+      "nameJp": "換気口(黒)",
+      "color": "#2A2E35",
+      "metallic": 0.2,
+      "smoothness": 0.3,
+      "emission": 0.0,
+      "alpha": 1.0
+    }
+  ],
+  "parts": [
+    {
+      "name": "floor",
+      "nameJp": "床(下地)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        0,
+        -0.025,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.46,
+        0.05,
+        1.41
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "floor_base",
+      "source": "推定",
+      "sourceDetail": "JIS規格",
+      "basis": "かご内法 1400×1350 (定員11名/750kg 表示 + JIS P-11)",
+      "tolerance": "寸法±0.10m"
+    },
+    {
+      "name": "ceiling",
+      "nameJp": "天井",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        0,
+        2.315,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        0.03,
+        1.35
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "ceiling",
+      "source": "推定",
+      "sourceDetail": "JIS規格",
+      "basis": "天井高2300(JIS/メーカー標準)。奥壁写真の透視補正でも約2.30mと整合",
+      "tolerance": "高さ±0.10m"
+    },
+    {
+      "name": "wall_L_01",
+      "nameJp": "左側壁パネル1(ドア側から)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        -0.715,
+        1.24,
+        0.515
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        2.12,
+        0.317
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2のパネル目地位置を比率計測(左右で一致)",
+      "tolerance": "幅±0.05m"
+    },
+    {
+      "name": "wall_L_02",
+      "nameJp": "左側壁パネル2(ドア側から)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        -0.715,
+        1.24,
+        0.06
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        2.12,
+        0.587
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2のパネル目地位置を比率計測(左右で一致)",
+      "tolerance": "幅±0.05m"
+    },
+    {
+      "name": "wall_L_03",
+      "nameJp": "左側壁パネル3(ドア側から)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        -0.715,
+        1.24,
+        -0.455
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        2.12,
+        0.437
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2のパネル目地位置を比率計測(左右で一致)",
+      "tolerance": "幅±0.05m"
+    },
+    {
+      "name": "kick_L",
+      "nameJp": "左側壁 幅木(ステンレス)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        -0.715,
+        0.09,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        0.18,
+        1.35
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "stainless_hairline",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "奥壁写真の透視補正で高さ約0.18〜0.23m",
+      "tolerance": "高さ±0.05m"
+    },
+    {
+      "name": "wall_R_01",
+      "nameJp": "右側壁パネル1(ドア側から)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        0.715,
+        1.24,
+        0.515
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        2.12,
+        0.317
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2のパネル目地位置を比率計測(左右で一致)",
+      "tolerance": "幅±0.05m"
+    },
+    {
+      "name": "wall_R_02",
+      "nameJp": "右側壁パネル2(ドア側から)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        0.715,
+        1.24,
+        0.06
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        2.12,
+        0.587
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2のパネル目地位置を比率計測(左右で一致)",
+      "tolerance": "幅±0.05m"
+    },
+    {
+      "name": "wall_R_03",
+      "nameJp": "右側壁パネル3(ドア側から)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        0.715,
+        1.24,
+        -0.455
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        2.12,
+        0.437
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2のパネル目地位置を比率計測(左右で一致)",
+      "tolerance": "幅±0.05m"
+    },
+    {
+      "name": "kick_R",
+      "nameJp": "右側壁 幅木(ステンレス)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        0.715,
+        0.09,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        0.18,
+        1.35
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "stainless_hairline",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "奥壁写真の透視補正で高さ約0.18〜0.23m",
+      "tolerance": "高さ±0.05m"
+    },
+    {
+      "name": "kick_B",
+      "nameJp": "奥壁 幅木(ステンレス)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        0,
+        0.09,
+        -0.69
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        0.18,
+        0.03
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "stainless_hairline",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真5",
+      "tolerance": "高さ±0.05m"
+    },
+    {
+      "name": "wall_F_left",
+      "nameJp": "前壁(ドア左袖)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        -0.655,
+        1.15,
+        0.69
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.09,
+        2.3,
+        0.03
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真3: 出入口幅800を基準に比率計測",
+      "tolerance": "幅±0.05m"
+    },
+    {
+      "name": "wall_F_transom",
+      "nameJp": "前壁(ドア上 幕板)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        -0.2,
+        2.155,
+        0.69
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.82,
+        0.29,
+        0.03
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真3: 幕板高さ≒0.30m",
+      "tolerance": "高さ±0.05m"
+    },
+    {
+      "name": "wall_F_right",
+      "nameJp": "前壁(ドア右袖)",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        0.455,
+        1.15,
+        0.69
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.49,
+        2.3,
+        0.03
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真3",
+      "tolerance": "幅±0.05m"
+    },
+    {
+      "name": "door_frame",
+      "nameJp": "出入口枠(ステンレス三方枠)",
+      "type": "frame",
+      "category": "door",
+      "position": [
+        -0.2,
+        1.015,
+        0.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.86,
+        2.03,
+        0.06
+      ],
+      "border": 0.03,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": true,
+      "segments": 16,
+      "material": "stainless_hairline",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真3",
+      "tolerance": "位置±0.03m"
+    },
+    {
+      "name": "door_sill",
+      "nameJp": "敷居(シル)",
+      "type": "box",
+      "category": "door",
+      "position": [
+        -0.2,
+        0.004,
+        0.725
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.86,
+        0.008,
+        0.1
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "aluminum",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真3足元",
+      "tolerance": "寸法±0.03m"
+    },
+    {
+      "name": "panel_column",
+      "nameJp": "操作盤コラム(紺・前壁右)",
+      "type": "box",
+      "category": "fixtures",
+      "position": [
+        0.35,
+        1.15,
+        0.6675
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.2,
+        2.3,
+        0.015
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "panel_navy",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真3: ドア右の床〜天井の紺色パネル",
+      "tolerance": "幅±0.03m"
+    },
+    {
+      "name": "floor_indicator",
+      "nameJp": "階数表示",
+      "type": "box",
+      "category": "fixtures",
+      "position": [
+        0.35,
+        1.9,
+        0.6575
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.05,
+        0.08,
+        0.005
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "indicator_red",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真3",
+      "tolerance": "位置±0.05m"
+    },
+    {
+      "name": "cop_L",
+      "nameJp": "車いす用操作盤(左側壁)",
+      "type": "box",
+      "category": "fixtures",
+      "position": [
+        -0.6925,
+        1.05,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.015,
+        0.17,
+        0.46
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "panel_dark",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2: 中央パネル内、手すり上方",
+      "tolerance": "位置±0.05m"
+    },
+    {
+      "name": "handrail_L",
+      "nameJp": "手すり(左側壁)",
+      "type": "cylinder",
+      "category": "fixtures",
+      "position": [
+        -0.64,
+        0.8,
+        0.0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "size": [
+        0.032,
+        0.9,
+        0.032
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 12,
+      "material": "stainless_polish",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2: 長さ≒0.9m。高さはJIS 0.75〜0.85の中央",
+      "tolerance": "高さ±0.05m"
+    },
+    {
+      "name": "cop_R",
+      "nameJp": "車いす用操作盤(右側壁)",
+      "type": "box",
+      "category": "fixtures",
+      "position": [
+        0.6925,
+        1.05,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.015,
+        0.17,
+        0.46
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "panel_dark",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2: 中央パネル内、手すり上方",
+      "tolerance": "位置±0.05m"
+    },
+    {
+      "name": "handrail_R",
+      "nameJp": "手すり(右側壁)",
+      "type": "cylinder",
+      "category": "fixtures",
+      "position": [
+        0.64,
+        0.8,
+        0.0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "size": [
+        0.032,
+        0.9,
+        0.032
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 12,
+      "material": "stainless_polish",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真1/2: 長さ≒0.9m。高さはJIS 0.75〜0.85の中央",
+      "tolerance": "高さ±0.05m"
+    },
+    {
+      "name": "mirror_frame",
+      "nameJp": "鏡 枠",
+      "type": "frame",
+      "category": "fixtures",
+      "position": [
+        0,
+        1.17,
+        -0.665
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.52,
+        1.05,
+        0.02
+      ],
+      "border": 0.025,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "stainless_hairline",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真5: 壁幅比で 幅≒0.52、透視補正で 下端≒0.65 / 上端≒1.70m",
+      "tolerance": "位置±0.05m"
+    },
+    {
+      "name": "mirror",
+      "nameJp": "鏡",
+      "type": "box",
+      "category": "fixtures",
+      "position": [
+        0,
+        1.17,
+        -0.671
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.475,
+        1.005,
+        0.006
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "mirror",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真5",
+      "tolerance": "位置±0.05m"
+    },
+    {
+      "name": "ceiling_vent",
+      "nameJp": "換気口",
+      "type": "box",
+      "category": "fixtures",
+      "position": [
+        -0.05,
+        2.295,
+        0.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.45,
+        0.01,
+        0.06
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "vent_dark",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真4: ドア側の細長いスリット",
+      "tolerance": "位置±0.10m"
+    },
+    {
+      "name": "ceiling_speaker",
+      "nameJp": "スピーカー/防犯カメラ",
+      "type": "cylinder",
+      "category": "fixtures",
+      "position": [
+        0.3,
+        2.295,
+        0.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.05,
+        0.01,
+        0.05
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 12,
+      "material": "panel_dark",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真4",
+      "tolerance": "位置±0.10m"
+    },
+    {
+      "name": "floor_mat",
+      "nameJp": "フロアマット",
+      "type": "box",
+      "category": "finishes",
+      "position": [
+        0,
+        0.006,
+        -0.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.3,
+        0.012,
+        1.22
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "carpet_red",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真/動画: 赤黒柄の敷きマット(柄は単色で代用)",
+      "tolerance": "寸法±0.10m"
+    }
+  ],
+  "arrays": [
+    {
+      "name": "wall_B",
+      "nameJp": "奥壁パネル",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        -0.35,
+        1.24,
+        -0.69
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.697,
+        2.12,
+        0.03
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真5: 目地は奥壁中央",
+      "tolerance": "幅±0.05m",
+      "count": 2,
+      "step": [
+        0.7,
+        0,
+        0
+      ],
+      "overrides": []
+    },
+    {
+      "name": "corner_trim",
+      "nameJp": "奥コーナー見切り",
+      "type": "box",
+      "category": "structure",
+      "position": [
+        -0.685,
+        1.24,
+        -0.66
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        2.12,
+        0.03
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wall_cream_trim",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真1/2の奥コーナー縦見切り材",
+      "tolerance": "寸法±0.02m",
+      "count": 2,
+      "step": [
+        1.3699999999999999,
+        0,
+        0
+      ],
+      "overrides": []
+    },
+    {
+      "name": "door_leaf",
+      "nameJp": "かごドア(扉1枚)",
+      "type": "panelWithHole",
+      "category": "door",
+      "position": [
+        -0.4,
+        1.0,
+        0.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.396,
+        2.0,
+        0.03
+      ],
+      "border": 0.0,
+      "hole": [
+        0.2,
+        0.65
+      ],
+      "holeOffset": [
+        0,
+        0.32499999999999996
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "door_cream",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真3: 2枚戸両引き。窓位置は比率計測",
+      "tolerance": "位置±0.02m(開閉はX方向)",
+      "count": 2,
+      "step": [
+        0.4,
+        0,
+        0
+      ],
+      "overrides": []
+    },
+    {
+      "name": "door_glass",
+      "nameJp": "ドア窓ガラス(網入り)",
+      "type": "box",
+      "category": "door",
+      "position": [
+        -0.4,
+        1.325,
+        0.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.2,
+        0.65,
+        0.006
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "wire_glass",
+      "source": "実測",
+      "sourceDetail": "写真比率",
+      "basis": "写真3: 窓 約0.20×0.65、下端≒1.0m",
+      "tolerance": "寸法±0.03m",
+      "count": 2,
+      "step": [
+        0.4,
+        0,
+        0
+      ],
+      "overrides": []
+    },
+    {
+      "name": "door_window_frame",
+      "nameJp": "ドア窓枠",
+      "type": "frame",
+      "category": "door",
+      "position": [
+        -0.4,
+        1.325,
+        0.747
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.22,
+        0.67,
+        0.04
+      ],
+      "border": 0.012,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "dark_trim",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真3: 窓まわりの黒い押縁",
+      "tolerance": "寸法±0.02m",
+      "count": 2,
+      "step": [
+        0.4,
+        0,
+        0
+      ],
+      "overrides": []
+    },
+    {
+      "name": "handrail_bracket_L",
+      "nameJp": "手すり受け金物(左)",
+      "type": "box",
+      "category": "fixtures",
+      "position": [
+        -0.67,
+        0.8,
+        -0.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.06,
+        0.03,
+        0.02
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "stainless_polish",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真1/2",
+      "tolerance": "位置±0.03m",
+      "count": 2,
+      "step": [
+        0,
+        0,
+        0.84
+      ],
+      "overrides": []
+    },
+    {
+      "name": "handrail_bracket_R",
+      "nameJp": "手すり受け金物(右)",
+      "type": "box",
+      "category": "fixtures",
+      "position": [
+        0.67,
+        0.8,
+        -0.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.06,
+        0.03,
+        0.02
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "stainless_polish",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真1/2",
+      "tolerance": "位置±0.03m",
+      "count": 2,
+      "step": [
+        0,
+        0,
+        0.84
+      ],
+      "overrides": []
+    },
+    {
+      "name": "ceiling_light",
+      "nameJp": "天井照明",
+      "type": "box",
+      "category": "fixtures",
+      "position": [
+        0,
+        2.2875,
+        -0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.7,
+        0.025,
+        0.22
+      ],
+      "border": 0.0,
+      "hole": [
+        0,
+        0
+      ],
+      "holeOffset": [
+        0,
+        0
+      ],
+      "openBottom": false,
+      "segments": 16,
+      "material": "light_emissive",
+      "source": "推定",
+      "sourceDetail": "目視推定",
+      "basis": "写真4/動画: 2灯、長手は間口方向",
+      "tolerance": "位置±0.10m",
+      "count": 2,
+      "step": [
+        0,
+        0,
+        0.4
+      ],
+      "overrides": []
+    }
+  ]
+}

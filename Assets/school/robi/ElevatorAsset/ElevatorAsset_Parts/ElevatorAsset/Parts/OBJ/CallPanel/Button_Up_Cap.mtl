@@ -1,0 +1,12 @@
+# Blender 5.3.0 MTL File: 'Elevator.blend'
+# www.blender.org
+
+newmtl M_ButtonCap
+Ns 490.000000
+Ka 0.600000 0.600000 0.600000
+Kd 0.029557 0.029557 0.034340
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3

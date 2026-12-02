@@ -1,0 +1,516 @@
+{
+ "items": [
+  {
+   "name": "Elevator_Root",
+   "parent": "",
+   "isMesh": false,
+   "group": "",
+   "localPosition": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "worldPosition": [
+    -0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "CallPanel",
+   "parent": "Elevator_Root",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.74,
+    1.15,
+    0.0125
+   ],
+   "worldPosition": [
+    -0.74,
+    1.15,
+    0.0125
+   ]
+  },
+  {
+   "name": "Doors",
+   "parent": "Elevator_Root",
+   "isMesh": false,
+   "group": "Doors",
+   "localPosition": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "worldPosition": [
+    -0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "Frame",
+   "parent": "Elevator_Root",
+   "isMesh": false,
+   "group": "Frame",
+   "localPosition": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "worldPosition": [
+    -0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "Button_Up",
+   "parent": "CallPanel",
+   "isMesh": false,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    -0.05,
+    0.0125
+   ],
+   "worldPosition": [
+    -0.74,
+    1.1,
+    0.025
+   ]
+  },
+  {
+   "name": "Button_Up_Wheelchair",
+   "parent": "CallPanel",
+   "isMesh": false,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    -0.26,
+    0.0125
+   ],
+   "worldPosition": [
+    -0.74,
+    0.89,
+    0.025
+   ]
+  },
+  {
+   "name": "Door_L",
+   "parent": "Doors",
+   "isMesh": true,
+   "group": "Doors",
+   "localPosition": [
+    0.2025,
+    1.0075,
+    -0.1775
+   ],
+   "worldPosition": [
+    0.2025,
+    1.0075,
+    -0.1775
+   ]
+  },
+  {
+   "name": "Door_R",
+   "parent": "Doors",
+   "isMesh": true,
+   "group": "Doors",
+   "localPosition": [
+    -0.2025,
+    1.0075,
+    -0.1775
+   ],
+   "worldPosition": [
+    -0.2025,
+    1.0075,
+    -0.1775
+   ]
+  },
+  {
+   "name": "Frame_Granite_L",
+   "parent": "Frame",
+   "isMesh": true,
+   "group": "Frame",
+   "localPosition": [
+    0.49,
+    1.02,
+    -0.08
+   ],
+   "worldPosition": [
+    0.49,
+    1.02,
+    -0.08
+   ]
+  },
+  {
+   "name": "Frame_Granite_R",
+   "parent": "Frame",
+   "isMesh": true,
+   "group": "Frame",
+   "localPosition": [
+    -0.49,
+    1.02,
+    -0.08
+   ],
+   "worldPosition": [
+    -0.49,
+    1.02,
+    -0.08
+   ]
+  },
+  {
+   "name": "Frame_Granite_Top",
+   "parent": "Frame",
+   "isMesh": true,
+   "group": "Frame",
+   "localPosition": [
+    -0.0,
+    2.09,
+    -0.08
+   ],
+   "worldPosition": [
+    -0.0,
+    2.09,
+    -0.08
+   ]
+  },
+  {
+   "name": "Frame_Jamb_L",
+   "parent": "Frame",
+   "isMesh": true,
+   "group": "Frame",
+   "localPosition": [
+    0.42,
+    1.02,
+    -0.1425
+   ],
+   "worldPosition": [
+    0.42,
+    1.02,
+    -0.1425
+   ]
+  },
+  {
+   "name": "Frame_Jamb_R",
+   "parent": "Frame",
+   "isMesh": true,
+   "group": "Frame",
+   "localPosition": [
+    -0.42,
+    1.02,
+    -0.1425
+   ],
+   "worldPosition": [
+    -0.42,
+    1.02,
+    -0.1425
+   ]
+  },
+  {
+   "name": "Frame_Jamb_Top",
+   "parent": "Frame",
+   "isMesh": true,
+   "group": "Frame",
+   "localPosition": [
+    -0.0,
+    2.02,
+    -0.1425
+   ],
+   "worldPosition": [
+    -0.0,
+    2.02,
+    -0.1425
+   ]
+  },
+  {
+   "name": "Frame_Sill",
+   "parent": "Frame",
+   "isMesh": true,
+   "group": "Frame",
+   "localPosition": [
+    -0.0,
+    -0.0085,
+    -0.12
+   ],
+   "worldPosition": [
+    -0.0,
+    -0.0085,
+    -0.12
+   ]
+  },
+  {
+   "name": "Indicator_Digit",
+   "parent": "CallPanel",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    0.245,
+    0.01475
+   ],
+   "worldPosition": [
+    -0.74,
+    1.395,
+    0.02725
+   ]
+  },
+  {
+   "name": "Indicator_Direction",
+   "parent": "CallPanel",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    0.155,
+    0.01475
+   ],
+   "worldPosition": [
+    -0.74,
+    1.305,
+    0.02725
+   ]
+  },
+  {
+   "name": "Indicator_Window",
+   "parent": "CallPanel",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    0.21,
+    0.0135
+   ],
+   "worldPosition": [
+    -0.74,
+    1.36,
+    0.026
+   ]
+  },
+  {
+   "name": "KeySwitch",
+   "parent": "CallPanel",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    -0.13,
+    0.0145
+   ],
+   "worldPosition": [
+    -0.74,
+    1.02,
+    0.027
+   ]
+  },
+  {
+   "name": "WheelchairSign",
+   "parent": "CallPanel",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    -0.19,
+    0.013
+   ],
+   "worldPosition": [
+    -0.74,
+    0.96,
+    0.0255
+   ]
+  },
+  {
+   "name": "Button_Up_Bezel",
+   "parent": "Button_Up",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    0.0,
+    0.0015
+   ],
+   "worldPosition": [
+    -0.74,
+    1.1,
+    0.0265
+   ]
+  },
+  {
+   "name": "Button_Up_Cap",
+   "parent": "Button_Up",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    0.0,
+    0.0045
+   ],
+   "worldPosition": [
+    -0.74,
+    1.1,
+    0.0295
+   ]
+  },
+  {
+   "name": "Button_Up_Lamp",
+   "parent": "Button_Up",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    -0.029,
+    0.00075
+   ],
+   "worldPosition": [
+    -0.74,
+    1.071,
+    0.02575
+   ]
+  },
+  {
+   "name": "Button_Up_Wheelchair_Bezel",
+   "parent": "Button_Up_Wheelchair",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    0.0,
+    0.0015
+   ],
+   "worldPosition": [
+    -0.74,
+    0.89,
+    0.0265
+   ]
+  },
+  {
+   "name": "Button_Up_Wheelchair_Cap",
+   "parent": "Button_Up_Wheelchair",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    0.0,
+    0.0045
+   ],
+   "worldPosition": [
+    -0.74,
+    0.89,
+    0.0295
+   ]
+  },
+  {
+   "name": "Button_Up_Wheelchair_Lamp",
+   "parent": "Button_Up_Wheelchair",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    -0.029,
+    0.00075
+   ],
+   "worldPosition": [
+    -0.74,
+    0.861,
+    0.02575
+   ]
+  },
+  {
+   "name": "Door_L_Glass",
+   "parent": "Door_L",
+   "isMesh": true,
+   "group": "Doors",
+   "localPosition": [
+    0.0025,
+    0.3475,
+    -0.0
+   ],
+   "worldPosition": [
+    0.205,
+    1.355,
+    -0.1775
+   ]
+  },
+  {
+   "name": "Door_L_WindowTrim",
+   "parent": "Door_L",
+   "isMesh": true,
+   "group": "Doors",
+   "localPosition": [
+    0.0025,
+    0.3475,
+    -0.0
+   ],
+   "worldPosition": [
+    0.205,
+    1.355,
+    -0.1775
+   ]
+  },
+  {
+   "name": "Door_R_Glass",
+   "parent": "Door_R",
+   "isMesh": true,
+   "group": "Doors",
+   "localPosition": [
+    -0.0025,
+    0.3475,
+    -0.0
+   ],
+   "worldPosition": [
+    -0.205,
+    1.355,
+    -0.1775
+   ]
+  },
+  {
+   "name": "Door_R_WindowTrim",
+   "parent": "Door_R",
+   "isMesh": true,
+   "group": "Doors",
+   "localPosition": [
+    -0.0025,
+    0.3475,
+    -0.0
+   ],
+   "worldPosition": [
+    -0.205,
+    1.355,
+    -0.1775
+   ]
+  },
+  {
+   "name": "Button_Up_Arrow",
+   "parent": "Button_Up_Cap",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    0.0,
+    0.0026
+   ],
+   "worldPosition": [
+    -0.74,
+    1.1,
+    0.0321
+   ]
+  },
+  {
+   "name": "Button_Up_Wheelchair_Arrow",
+   "parent": "Button_Up_Wheelchair_Cap",
+   "isMesh": true,
+   "group": "CallPanel",
+   "localPosition": [
+    -0.0,
+    0.0,
+    0.0026
+   ],
+   "worldPosition": [
+    -0.74,
+    0.89,
+    0.0321
+   ]
+  }
+ ]
+}

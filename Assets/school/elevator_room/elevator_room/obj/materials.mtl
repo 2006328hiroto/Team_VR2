@@ -1,0 +1,138 @@
+newmtl wall_cream
+Kd 0.8627 0.8431 0.7843
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 325
+d 1.000
+illum 2
+
+newmtl wall_cream_trim
+Kd 0.8235 0.8000 0.7294
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 325
+d 1.000
+illum 2
+
+newmtl ceiling
+Kd 0.6118 0.6039 0.5725
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 190
+d 1.000
+illum 2
+
+newmtl floor_base
+Kd 0.1176 0.1176 0.1176
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 100
+d 1.000
+illum 2
+
+newmtl carpet_red
+Kd 0.5412 0.1098 0.1294
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 10
+d 1.000
+illum 2
+
+newmtl door_cream
+Kd 0.8118 0.7843 0.6902
+Ka 0 0 0
+Ks 0.090 0.090 0.090
+Ns 370
+d 1.000
+illum 2
+
+newmtl stainless_hairline
+Kd 0.6510 0.6431 0.6118
+Ka 0 0 0
+Ks 0.490 0.490 0.490
+Ns 505
+d 1.000
+illum 2
+
+newmtl stainless_polish
+Kd 0.7686 0.7608 0.7294
+Ka 0 0 0
+Ks 0.540 0.540 0.540
+Ns 775
+d 1.000
+illum 2
+
+newmtl aluminum
+Kd 0.6118 0.6118 0.5882
+Ka 0 0 0
+Ks 0.440 0.440 0.440
+Ns 370
+d 1.000
+illum 2
+
+newmtl panel_navy
+Kd 0.1647 0.2000 0.2745
+Ka 0 0 0
+Ks 0.140 0.140 0.140
+Ns 460
+d 1.000
+illum 2
+
+newmtl panel_dark
+Kd 0.1804 0.1843 0.2000
+Ka 0 0 0
+Ks 0.140 0.140 0.140
+Ns 460
+d 1.000
+illum 2
+
+newmtl indicator_red
+Kd 0.8157 0.1255 0.1647
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 550
+d 1.000
+Ke 0.8157 0.1255 0.1647
+illum 2
+
+newmtl dark_trim
+Kd 0.2275 0.2275 0.2275
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 280
+d 1.000
+illum 2
+
+newmtl wire_glass
+Kd 0.7843 0.8471 0.8627
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 820
+d 0.350
+illum 2
+
+newmtl mirror
+Kd 0.8314 0.8471 0.8549
+Ka 0 0 0
+Ks 0.540 0.540 0.540
+Ns 892
+d 1.000
+illum 2
+
+newmtl light_emissive
+Kd 0.9569 0.9686 1.0000
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 460
+d 1.000
+Ke 0.9569 0.9686 1.0000
+illum 2
+
+newmtl vent_dark
+Kd 0.1647 0.1804 0.2078
+Ka 0 0 0
+Ks 0.140 0.140 0.140
+Ns 280
+d 1.000
+illum 2
+
