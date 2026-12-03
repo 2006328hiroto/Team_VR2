@@ -1,0 +1,24 @@
+# reception materials
+newmtl wood
+Kd 0.52 0.29 0.13
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 10
+
+newmtl wood2
+Kd 0.66 0.42 0.23
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 10
+
+newmtl white
+Kd 0.9 0.91 0.9
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 10
+
+newmtl silver
+Kd 0.55 0.58 0.6
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 10

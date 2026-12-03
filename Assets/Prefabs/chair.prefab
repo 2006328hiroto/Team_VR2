@@ -118,7 +118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3400797054912649913}
   m_Layer: 0
-  m_Name: New Prefab (3)
+  m_Name: chair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
