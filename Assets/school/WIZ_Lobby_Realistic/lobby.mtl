@@ -1,0 +1,218 @@
+newmtl Floor_Granite
+Ka 0 0 0
+Kd 1.000 1.000 1.000
+Ks 0.1 0.1 0.1
+Ns 60
+map_Kd Textures/Lobby_Floor_Albedo.png
+map_Bump Textures/Lobby_Floor_Normal.png
+illum 2
+
+newmtl Wall_Granite
+Ka 0 0 0
+Kd 1.000 1.000 1.000
+Ks 0.1 0.1 0.1
+Ns 60
+map_Kd Textures/Lobby_Wall_Albedo.png
+map_Bump Textures/Lobby_Wall_Normal.png
+illum 2
+
+newmtl Ceiling_White
+Ka 0 0 0
+Kd 1.000 1.000 1.000
+Ks 0.1 0.1 0.1
+Ns 60
+map_Kd Textures/Lobby_Ceiling_Albedo.png
+map_Bump Textures/Lobby_Ceiling_Normal.png
+illum 2
+
+newmtl Wood_Pine
+Ka 0 0 0
+Kd 1.000 1.000 1.000
+Ks 0.1 0.1 0.1
+Ns 60
+map_Kd Textures/Lobby_WoodPlank_Albedo.png
+map_Bump Textures/Lobby_WoodPlank_Normal.png
+illum 2
+
+newmtl Wood_Top
+Ka 0 0 0
+Kd 1.000 1.000 1.000
+Ks 0.1 0.1 0.1
+Ns 60
+map_Kd Textures/Lobby_WoodBlock_Albedo.png
+map_Bump Textures/Lobby_WoodBlock_Normal.png
+illum 2
+
+newmtl Wood_Shelf
+Ka 0 0 0
+Kd 1.000 1.000 1.000
+Ks 0.1 0.1 0.1
+Ns 60
+map_Kd Textures/Lobby_WoodBlock_Albedo.png
+map_Bump Textures/Lobby_WoodBlock_Normal.png
+illum 2
+
+newmtl White_Paint
+Ka 0 0 0
+Kd 0.950 0.950 0.940
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Light_Panel
+Ka 0 0 0
+Kd 1.000 1.000 0.980
+Ks 0.1 0.1 0.1
+Ns 60
+Ke 1 1 1
+illum 2
+
+newmtl Light_Frame
+Ka 0 0 0
+Kd 0.920 0.920 0.920
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Metal_Silver
+Ka 0 0 0
+Kd 0.720 0.730 0.750
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Glass
+Ka 0 0 0
+Kd 0.780 0.860 0.900
+Ks 0.1 0.1 0.1
+Ns 60
+d 0.25
+Tr 0.75
+illum 2
+
+newmtl Furniture_White
+Ka 0 0 0
+Kd 0.960 0.960 0.960
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl TV_Screen
+Ka 0 0 0
+Kd 0.060 0.060 0.120
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Black_Plastic
+Ka 0 0 0
+Kd 0.050 0.050 0.050
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Door_Mauve
+Ka 0 0 0
+Kd 0.420 0.300 0.340
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Door_Gray
+Ka 0 0 0
+Kd 0.620 0.620 0.600
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl AED_Red
+Ka 0 0 0
+Kd 0.780 0.080 0.100
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Paper
+Ka 0 0 0
+Kd 0.970 0.970 0.950
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Plant_Green
+Ka 0 0 0
+Kd 0.160 0.380 0.180
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Pot_Beige
+Ka 0 0 0
+Kd 0.720 0.620 0.460
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Accent_Orange
+Ka 0 0 0
+Kd 0.930 0.470 0.130
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Booklet_Blue
+Ka 0 0 0
+Kd 0.250 0.450 0.700
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Booklet_Yellow
+Ka 0 0 0
+Kd 0.920 0.800 0.250
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Mat_Dark
+Ka 0 0 0
+Kd 0.130 0.140 0.150
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Tactile_Yellow
+Ka 0 0 0
+Kd 0.550 0.550 0.520
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Exterior_Asphalt
+Ka 0 0 0
+Kd 0.280 0.280 0.290
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Exterior_Sidewalk
+Ka 0 0 0
+Kd 0.620 0.600 0.570
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Exterior_Building
+Ka 0 0 0
+Kd 0.780 0.760 0.720
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
+newmtl Exterior_Window
+Ka 0 0 0
+Kd 0.250 0.320 0.400
+Ks 0.1 0.1 0.1
+Ns 60
+illum 2
+
