@@ -16,6 +16,9 @@ public class XRAndClickFairyReveal : MonoBehaviour
     [Header("最大距離（0以下なら無制限）")]
     public float maxDistance = 100f;
 
+    [Tooltip("Search this far (m) behind the first hit for a hidden fairy")]
+    public float fairyPickDepth = 0.6f;
+
     [Header("常時エイム線設定")]
     public bool showAimLine = true;
     public float aimWidth = 0.004f;
@@ -110,14 +113,23 @@ public class XRAndClickFairyReveal : MonoBehaviour
         Vector3 startPoint = ray.origin;
         Vector3 endPoint = ray.origin + ray.direction * (maxDistance > 0f ? maxDistance : 20f);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, dist))
+        // Look a little behind the first hit so a fairy overlapping a real object (e.g. a real chair) can still be found
+        RaycastHit[] hits = Physics.RaycastAll(ray, dist);
+        if (hits.Length > 0)
         {
-            endPoint = hit.point;
-
-            MimicFairy fairy = hit.collider.GetComponentInParent<MimicFairy>();
-            if (fairy != null)
+            System.Array.Sort(hits, (a, c) => a.distance.CompareTo(c.distance));
+            endPoint = hits[0].point;
+            float limit = hits[0].distance + fairyPickDepth;
+            foreach (RaycastHit h in hits)
             {
-                fairy.Reveal();
+                if (h.distance > limit) break;
+                MimicFairy fairy = h.collider.GetComponentInParent<MimicFairy>();
+                if (fairy != null && fairy.state == FairyState.Disguised)
+                {
+                    endPoint = h.point;
+                    fairy.Reveal();
+                    break;
+                }
             }
         }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public enum FairyState { Disguised, Revealed, Captured }
 
@@ -12,6 +13,15 @@ public class MimicFairy : MonoBehaviour
 {
     [Header("正体(妖精のモデル)。最初は自動で非表示になります")]
     public GameObject trueForm;
+
+    [Header("見つかった後、フェードアウトして消える")]
+    public bool fadeOutAfterReveal = true;
+    [Tooltip("正体を現してから、消え始めるまでの時間(秒)")]
+    public float showTime = 1.2f;
+    [Tooltip("消えるのにかかる時間(秒)")]
+    public float fadeOutTime = 1.0f;
+    [Tooltip("消えながら上に浮く高さ(m)")]
+    public float riseHeight = 0.3f;
 
     [Header("状態(確認用)")]
     public FairyState state = FairyState.Disguised;
@@ -59,6 +69,11 @@ public class MimicFairy : MonoBehaviour
         disguiseInstance.transform.localRotation = Quaternion.identity;
         state = FairyState.Disguised;
 
+        // プレハブの中の部品が原点から離れた場所に置かれていても(例: chair は約17m離れている)、
+        // 化けた物の「底の真ん中」が、妖精の位置(目印の位置)に来るように寄せる
+        Bounds raw = GetLocalBounds(disguiseInstance);
+        disguiseInstance.transform.localPosition = -new Vector3(raw.center.x, raw.min.y, raw.center.z);
+
         // 化けた物の大きさに合わせて、当たり判定(レーザーが当たる箱)を作る
         Bounds b = GetLocalBounds(disguiseInstance);
         if (hitBox == null) hitBox = gameObject.AddComponent<BoxCollider>();
@@ -87,6 +102,8 @@ public class MimicFairy : MonoBehaviour
             StartCoroutine(Anim(0.2f, 1f, 0.25f, false));   // ぽんっと現れる
         }
         Revealed?.Invoke(this);
+
+        if (fadeOutAfterReveal) StartCoroutine(FadeOutRoutine());
     }
 
     // 捕まえる(2回目のクリック)
@@ -98,6 +115,93 @@ public class MimicFairy : MonoBehaviour
 
         if (trueForm != null) StartCoroutine(Anim(1f, 0f, 0.2f, true));   // 小さくなって消える
         else gameObject.SetActive(false);
+    }
+
+    // 正体を現して少したったら、薄くなりながら浮いて消える(捕まえた扱いになる)
+    IEnumerator FadeOutRoutine()
+    {
+        yield return new WaitForSeconds(0.25f + showTime);
+        if (state != FairyState.Revealed) yield break;
+
+        state = FairyState.Captured;
+        Captured?.Invoke(this);
+
+        if (trueForm == null) { gameObject.SetActive(false); yield break; }
+
+        // 妖精のマテリアルを、透明にできる設定に切り替える(この妖精だけのコピーを使う)
+        Renderer[] renderers = trueForm.GetComponentsInChildren<Renderer>();
+        var mats = new System.Collections.Generic.List<Material>();
+        var baseColors = new System.Collections.Generic.List<Color>();
+        foreach (Renderer r in renderers)
+        {
+            foreach (Material m in r.materials)
+            {
+                MakeTransparent(m);
+                mats.Add(m);
+                baseColors.Add(GetColor(m));
+            }
+        }
+
+        Vector3 startPos = trueForm.transform.localPosition;
+        float t = 0f;
+        while (t < fadeOutTime)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / fadeOutTime);
+            float eased = k * k * (3f - 2f * k);
+
+            for (int i = 0; i < mats.Count; i++)
+            {
+                Color c = baseColors[i];
+                c.a = baseColors[i].a * (1f - eased);
+                SetColor(mats[i], c);
+            }
+            trueForm.transform.localPosition = startPos + Vector3.up * (riseHeight * eased);
+            trueForm.transform.localScale = trueBaseScale * Mathf.Lerp(1f, 0.6f, eased);
+            yield return null;
+        }
+
+        gameObject.SetActive(false);
+    }
+
+    static void MakeTransparent(Material m)
+    {
+        if (m.HasProperty("_Surface"))          // URP の Lit / Unlit
+        {
+            m.SetFloat("_Surface", 1f);
+            m.SetFloat("_Blend", 0f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
+            m.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+            m.SetInt("_ZWrite", 0);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)RenderQueue.Transparent;
+        }
+        else if (m.HasProperty("_Mode"))         // ビルトインの Standard
+        {
+            m.SetFloat("_Mode", 2f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
+            m.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+            m.SetInt("_ZWrite", 0);
+            m.DisableKeyword("_ALPHATEST_ON");
+            m.EnableKeyword("_ALPHABLEND_ON");
+            m.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            m.renderQueue = (int)RenderQueue.Transparent;
+        }
+    }
+
+    static Color GetColor(Material m)
+    {
+        if (m.HasProperty("_BaseColor")) return m.GetColor("_BaseColor");
+        if (m.HasProperty("_Color")) return m.GetColor("_Color");
+        return Color.white;
+    }
+
+    static void SetColor(Material m, Color c)
+    {
+        if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);
+        if (m.HasProperty("_Color")) m.SetColor("_Color", c);
     }
 
     IEnumerator Anim(float from, float to, float time, bool disableAtEnd)
