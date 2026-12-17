@@ -9780,7 +9780,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 402ccf7284a326f428ab102065fd3feb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mode: 0
+  mode: 2
   cameraTransform: {fileID: 1499972251}
   cameraPoseDriver: {fileID: 0}
   walkSpeed: 1.5
@@ -9829,6 +9829,7 @@ MonoBehaviour:
     m_Reference: {fileID: 0}
   maxDistance: 100
   fairyPickDepth: 0.6
+  revealDistance: 4
   showAimLine: 1
   aimWidth: 0.004
   aimColor: {r: 0, g: 1, b: 1, a: 0.45}
@@ -54967,8 +54968,22 @@ MonoBehaviour:
   fairyPrefab: {fileID: 4083093205616172564, guid: fc10bb0214193e242855b2952e61c96c, type: 3}
   catalog: {fileID: 11400000, guid: 8e3a175a126d92f4facd86da8855b1fc, type: 2}
   spawnPoints: []
-  count: 3
+  fairyCount: 10
   spawnOnStart: 1
+  minSpacing: 1.5
+  autoFindSpots: 1
+  lobbyRootName: akito
+  lobbyFloorKeyword: FloorTile
+  mustBeVisibleFromPoints: 1
+  autoAreaPadding: 2
+  autoSpotCount: 60
+  keepAwayFromStart: 2.5
+  excludeKeywords:
+  - stair
+  - "\u968E\u6BB5"
+  excludeMargin: 0.5
+  useTemporaryColliders: 1
+  temporaryColliderRadius: 25
   skipBlockedPoints: 1
   snapToFloor: 1
 --- !u!4 &2006944653
