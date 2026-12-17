@@ -19,6 +19,9 @@ public class XRAndClickFairyReveal : MonoBehaviour
     [Tooltip("Search this far (m) behind the first hit for a hidden fairy")]
     public float fairyPickDepth = 0.6f;
 
+    [Tooltip("A fairy can only be revealed from this close (m). Walk up to it!")]
+    public float revealDistance = 4f;
+
     [Header("íŽžƒGƒCƒ€üÝ’è")]
     public bool showAimLine = true;
     public float aimWidth = 0.004f;
@@ -124,7 +127,7 @@ public class XRAndClickFairyReveal : MonoBehaviour
             {
                 if (h.distance > limit) break;
                 MimicFairy fairy = h.collider.GetComponentInParent<MimicFairy>();
-                if (fairy != null && fairy.state == FairyState.Disguised)
+                if (fairy != null && fairy.state == FairyState.Disguised && h.distance <= revealDistance)
                 {
                     endPoint = h.point;
                     fairy.Reveal();
